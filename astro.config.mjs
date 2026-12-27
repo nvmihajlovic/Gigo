@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://www.restoran-gigo.co.rs',
+  site: (process.env.NETLIFY === 'true' && process.env.URL) || 'https://www.restoran-gigo.co.rs',
   build: {
     format: 'file',
   },

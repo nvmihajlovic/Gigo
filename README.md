@@ -41,6 +41,7 @@ The root `netlify.toml` configures Netlify to run `npm run build` and publish
 
 Localized page titles and descriptions are maintained in `src/data/page-meta.ts`.
 The shared layout generates canonical URLs, language alternates, social metadata,
-and Restaurant structured data. The build also generates `/sitemap.xml` and
-`/robots.txt`. Update the `site` URL in `astro.config.mjs` if the production
-domain changes.
+and Restaurant structured data. The share image is a JPEG for compatibility with
+social platforms. The build also generates `/sitemap.xml` and `/robots.txt`.
+Netlify builds use the site's primary URL; other builds use the fallback `site`
+URL in `astro.config.mjs`. Update that fallback if the production domain changes.
