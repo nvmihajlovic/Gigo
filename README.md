@@ -18,6 +18,9 @@ The production site is generated in `dist/`. `npm run dev` and `npm run build`
 run `scripts/sync-legacy.mjs` first to copy shared images and menu documents into
 Astro's generated `public/` directory.
 
+The SVGO dependency overrides address reported vulnerabilities in its selector
+dependencies. Revisit them when SVGO supports the patched versions directly.
+
 ## Project structure
 
 - `src/pages/` defines the localized site routes.
