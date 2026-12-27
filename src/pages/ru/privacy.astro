@@ -1,0 +1,24 @@
+---
+import PageFrame from '../../layouts/PageFrame.astro';
+---
+
+<PageFrame
+  locale="ru"
+  page="home"
+  title="Конфиденциальность и cookie | Ресторан Gigo"
+  description="Информация о настройках согласия и необязательном содержимом OpenStreetMap на сайте ресторана Gigo."
+  robots="noindex, follow"
+>
+  <section class="section-wrap privacy-page">
+    <p class="eyebrow"><span></span>Конфиденциальность</p>
+    <h1>Конфиденциальность и настройки cookie</h1>
+    <p>Ресторан Gigo не использует аналитические, рекламные или маркетинговые cookie-системы.</p>
+    <h2>Необходимые настройки</h2>
+    <p>Ваш выбор согласия хранится локально в браузере под ключом <code>gigo-cookie-consent</code>, чтобы сохранить этот выбор при следующем посещении.</p>
+    <h2>Необязательная карта OpenStreetMap</h2>
+    <p>Карта загружается только после вашего согласия. Без согласия браузер не запрашивает содержимое с серверов OpenStreetMap.</p>
+    <h2>Контакты</h2>
+    <p>По вопросам конфиденциальности пишите на <a href="mailto:info@restorangigo.rs">info@restorangigo.rs</a>.</p>
+    <button type="button" class="button button-dark" data-open-cookie-settings>Изменить настройки cookie</button>
+  </section>
+</PageFrame>

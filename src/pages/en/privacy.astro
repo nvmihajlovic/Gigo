@@ -1,0 +1,24 @@
+---
+import PageFrame from '../../layouts/PageFrame.astro';
+---
+
+<PageFrame
+  locale="en"
+  page="home"
+  title="Privacy and Cookies | Restaurant Gigo"
+  description="Privacy information about consent preferences and optional OpenStreetMap content on the Restaurant Gigo website."
+  robots="noindex, follow"
+>
+  <section class="section-wrap privacy-page">
+    <p class="eyebrow"><span></span>Privacy</p>
+    <h1>Privacy and cookie settings</h1>
+    <p>Restaurant Gigo does not use analytics, advertising, or marketing cookie platforms.</p>
+    <h2>Essential preferences</h2>
+    <p>Your consent choice is stored locally in the browser under the key <code>gigo-cookie-consent</code>, so the same choice can be respected on your next visit.</p>
+    <h2>Optional OpenStreetMap content</h2>
+    <p>The map loads only after your consent. Without consent, the browser does not request content from OpenStreetMap servers.</p>
+    <h2>Contact</h2>
+    <p>For privacy questions, contact <a href="mailto:info@restorangigo.rs">info@restorangigo.rs</a>.</p>
+    <button type="button" class="button button-dark" data-open-cookie-settings>Change cookie preferences</button>
+  </section>
+</PageFrame>

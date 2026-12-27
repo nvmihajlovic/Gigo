@@ -4,3 +4,51 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/o-nama.html"
+  to = "/o-nama"
+  status = 301
+
+[[redirects]]
+  from = "/jelovnik.html"
+  to = "/jelovnik"
+  status = 301
+
+[[redirects]]
+  from = "/vinska-karta.html"
+  to = "/vinska-karta"
+  status = 301
+
+[[redirects]]
+  from = "/kontakt.html"
+  to = "/kontakt"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/jelovnik/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"

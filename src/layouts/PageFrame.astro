@@ -9,9 +9,10 @@ interface Props {
   description: string;
   locale: Locale;
   page: SitePage;
+  robots?: string;
 }
 
-const { title, description, locale, page } = Astro.props;
+const { title, description, locale, page, robots } = Astro.props;
 const copy = siteCopy[locale];
 const navigation: { page: SitePage; label: string }[] = [
   { page: 'home', label: copy.home },
@@ -25,7 +26,7 @@ const desktopNavigation = navigation.filter((item) => item.page !== 'contact');
 const languages: Locale[] = ['sr', 'en', 'ru'];
 ---
 
-<SiteLayout title={title} description={description} lang={locale} page={page}>
+<SiteLayout title={title} description={description} lang={locale} page={page} robots={robots}>
   <a class="skip-link" href="#main-content">
     {locale === 'sr' ? 'Pređi na glavni sadržaj' : locale === 'en' ? 'Skip to main content' : 'Перейти к основному содержимому'}
   </a>
@@ -43,7 +44,7 @@ const languages: Locale[] = ['sr', 'en', 'ru'];
 
   <header class="site-header">
     <a class="brand" href={siteRoutes[locale].home} aria-label={`Gigo - ${copy.home}`}>
-      <img src="/images/logo.png" alt="Gigo - restoran sa tradicijom" />
+      <img src="/images/logo.webp" alt="Gigo - restoran sa tradicijom" />
     </a>
     <nav class="desktop-nav" aria-label={locale === 'sr' ? 'Glavna navigacija' : locale === 'en' ? 'Main navigation' : 'Главная навигация'}>
       {desktopNavigation.map((item) => (
@@ -63,7 +64,7 @@ const languages: Locale[] = ['sr', 'en', 'ru'];
           </>
         ))}
       </nav>
-      <a class="button button-dark header-reserve" href={siteRoutes[locale].contact}>{copy.reserve}</a>
+      <a class="button button-dark header-reserve" href={siteRoutes[locale].contact} aria-current={page === 'contact' ? 'page' : undefined}>{copy.reserve}</a>
       <details class="mobile-menu">
         <summary aria-label={copy.openMenu} aria-controls="mobile-menu-panel">
           <span></span><span></span>
@@ -72,7 +73,7 @@ const languages: Locale[] = ['sr', 'en', 'ru'];
         <div class="mobile-menu-panel" id="mobile-menu-panel" role="dialog" aria-modal="true" aria-label={copy.footerNavigation}>
           <div class="mobile-menu-top">
             <a class="mobile-menu-brand" href={siteRoutes[locale].home} aria-label={`Gigo - ${copy.home}`}>
-              <img src="/images/logo.png" alt="" />
+              <img src="/images/logo.webp" alt="" />
             </a>
             <button class="mobile-menu-close" type="button" aria-label={copy.closeMenu} data-mobile-menu-close>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -80,7 +81,6 @@ const languages: Locale[] = ['sr', 'en', 'ru'];
               </svg>
             </button>
           </div>
-          <p class="mobile-menu-heading">{copy.footerNavigation}</p>
           <nav class="mobile-menu-links" aria-label={copy.footerNavigation}>
             {navigation.map((item) => (
               <a

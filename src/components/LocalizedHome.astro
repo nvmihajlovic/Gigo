@@ -2,7 +2,7 @@
 import type { Locale, SitePage } from '../data/site';
 import { siteCopy, siteRoutes } from '../data/site';
 import OpeningStatus from './OpeningStatus.astro';
-import HeroSlider from './HeroSlider.astro';
+import HeroVideo from './HeroVideo.astro';
 import GoogleReviewsWidget from './GoogleReviewsWidget.astro';
 
 interface Props {
@@ -17,16 +17,8 @@ const copy = {
     heroTitle: 'Homestyle cooking',
     heroAccent: 'in Zemun',
     heroText: 'Family recipes, sač dishes and grilled favourites, served in a relaxed setting.',
-    heroSlides: [
-      { src: '/images/galerija%203.jpg', alt: 'A table set with homestyle dishes at Restaurant Gigo' },
-      { src: '/images/galerija%204.jpg', alt: 'A traditional platter served at Restaurant Gigo' },
-      { src: '/images/galerija%206.jpg', alt: 'The dining room at Restaurant Gigo' },
-    ],
-    heroSliderLabel: 'Restaurant photos',
-    heroSliderControls: 'Photo controls',
-    heroSliderShow: 'Show photo',
-    heroSliderPause: 'Pause slideshow',
-    heroSliderPlay: 'Play slideshow',
+    heroVideoPause: 'Pause video',
+    heroVideoPlay: 'Play video',
     reserve: 'Book a table',
     menuLink: 'Explore the menu',
     introEyebrow: 'Welcome to Gigo',
@@ -40,9 +32,9 @@ const copy = {
     menuAccent: 'and wine list',
     menuLinkAll: 'See the full menu',
     cards: [
-      ['Homestyle cooking', 'Familiar flavours, prepared with care.', '/images/image-30.jpg', 'A shared table of homemade dishes', 'menu'],
-      ['Sač dishes', 'Warm, generous dishes made for gathering.', '/images/image-31.jpg', 'A traditional dish cooked under a sač', 'menu'],
-      ['Wine with lunch', 'A thoughtful selection to accompany your meal.', '/images/vinska-karta-sekcija.png', 'Wine list at Restaurant Gigo', 'wine'],
+      ['Homestyle cooking', 'Familiar flavours, prepared with care.', '/images/image-30.webp', 'A shared table of homemade dishes', 'menu'],
+      ['Sač dishes', 'Warm, generous dishes made for gathering.', '/images/image-31.webp', 'A traditional dish cooked under a sač', 'menu'],
+      ['Wine with lunch', 'A thoughtful selection to accompany your meal.', '/images/vinska-karta-sekcija.webp', 'Wine list at Restaurant Gigo', 'wine'],
     ],
     valuesEyebrow: 'The Gigo way',
     valuesTitle: 'Made for everyday moments and special occasions',
@@ -74,16 +66,8 @@ const copy = {
     heroTitle: 'Домашняя кухня',
     heroAccent: 'в Земуне',
     heroText: 'Семейные рецепты, блюда из-под сача и гриль в спокойной, уютной атмосфере.',
-    heroSlides: [
-      { src: '/images/galerija%203.jpg', alt: 'Стол с домашними блюдами в ресторане Gigo' },
-      { src: '/images/galerija%204.jpg', alt: 'Традиционная закуска в ресторане Gigo' },
-      { src: '/images/galerija%206.jpg', alt: 'Зал ресторана Gigo с сервированными столами' },
-    ],
-    heroSliderLabel: 'Фотографии ресторана',
-    heroSliderControls: 'Управление фотографиями',
-    heroSliderShow: 'Показать фото',
-    heroSliderPause: 'Приостановить слайд-шоу',
-    heroSliderPlay: 'Запустить слайд-шоу',
+    heroVideoPause: 'Приостановить видео',
+    heroVideoPlay: 'Воспроизвести видео',
     reserve: 'Забронировать стол',
     menuLink: 'Открыть меню',
     introEyebrow: 'Добро пожаловать в Gigo',
@@ -97,9 +81,9 @@ const copy = {
     menuAccent: 'и винной карты',
     menuLinkAll: 'Всё меню',
     cards: [
-      ['Домашняя кухня', 'Знакомые вкусы, приготовленные с заботой.', '/images/image-30.jpg', 'Домашние блюда на общем столе', 'menu'],
-      ['Блюда из-под сача', 'Сытные горячие блюда для встреч за столом.', '/images/image-31.jpg', 'Традиционное блюдо, приготовленное под сачем', 'menu'],
-      ['Вино к обеду', 'Подборка вин к вашему блюду.', '/images/vinska-karta-sekcija.png', 'Винная карта ресторана Gigo', 'wine'],
+      ['Домашняя кухня', 'Знакомые вкусы, приготовленные с заботой.', '/images/image-30.webp', 'Домашние блюда на общем столе', 'menu'],
+      ['Блюда из-под сача', 'Сытные горячие блюда для встреч за столом.', '/images/image-31.webp', 'Традиционное блюдо, приготовленное под сачем', 'menu'],
+      ['Вино к обеду', 'Подборка вин к вашему блюду.', '/images/vinska-karta-sekcija.webp', 'Винная карта ресторана Gigo', 'wine'],
     ],
     valuesEyebrow: 'Философия Gigo',
     valuesTitle: 'Для обычных дней и особых встреч',
@@ -131,12 +115,8 @@ const copy = {
   heroTitle: string;
   heroAccent: string;
   heroText: string;
-  heroSlides: { src: string; alt: string }[];
-  heroSliderLabel: string;
-  heroSliderControls: string;
-  heroSliderShow: string;
-  heroSliderPause: string;
-  heroSliderPlay: string;
+  heroVideoPause: string;
+  heroVideoPlay: string;
   reserve: string;
   menuLink: string;
   introEyebrow: string;
@@ -176,13 +156,9 @@ const text = copy[locale];
 ---
 
 <section class="hero" aria-labelledby="localized-hero-title">
-  <HeroSlider
-    slides={text.heroSlides}
-    label={text.heroSliderLabel}
-    controlsLabel={text.heroSliderControls}
-    showSlideLabel={text.heroSliderShow}
-    pauseLabel={text.heroSliderPause}
-    playLabel={text.heroSliderPlay}
+  <HeroVideo
+    pauseLabel={text.heroVideoPause}
+    playLabel={text.heroVideoPlay}
   />
   <div class="hero-content">
     <p class="eyebrow eyebrow-light"><span></span>{text.heroEyebrow}</p>
@@ -197,7 +173,7 @@ const text = copy[locale];
 
 <section class="intro section-wrap">
   <div class="intro-image-wrap">
-    <img src="/images/galerija%203.jpg" alt="The welcoming interior of Restaurant Gigo" loading="lazy" />
+    <img src="/images/galerija%203.webp" alt="The welcoming interior of Restaurant Gigo" loading="lazy" />
     <span class="image-note">{text.location}</span>
   </div>
   <div class="intro-copy">
@@ -252,7 +228,7 @@ const text = copy[locale];
 
 <section class="gathering">
   <div class="gathering-image">
-    <img src="/images/image-32.jpg" alt="A shared meal at Restaurant Gigo" loading="lazy" />
+    <img src="/images/image-32.webp" alt="A shared meal at Restaurant Gigo" loading="lazy" />
   </div>
   <div class="gathering-content">
     <p class="eyebrow eyebrow-light"><span></span>{text.gatheringEyebrow}</p>
@@ -267,8 +243,10 @@ const text = copy[locale];
     <p class="eyebrow"><span></span>{text.visitEyebrow}</p>
     <h2>{text.visitTitle} <span class="accent">{text.visitAccent}</span></h2>
     <p>{text.visitText}</p>
-    <a class="button button-dark" href={siteRoutes[locale].contact}>{text.reserve}</a>
-    <GoogleReviewsWidget locale={locale} />
+    <div class="visit-actions">
+      <a class="button button-dark" href={siteRoutes[locale].contact}>{text.reserve}</a>
+      <GoogleReviewsWidget locale={locale} />
+    </div>
   </div>
   <div class="visit-details">
     <div class="visit-detail">

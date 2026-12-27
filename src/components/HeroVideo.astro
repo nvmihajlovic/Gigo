@@ -1,0 +1,75 @@
+---
+interface Props {
+  pauseLabel: string;
+  playLabel: string;
+}
+
+const { pauseLabel, playLabel } = Astro.props;
+---
+
+<div class="hero-visual" data-hero-video>
+  <img class="hero-video-media" src="/images/hero-video-poster.webp" alt="" />
+  <video
+    class="hero-video-media"
+    src="/videos/hero.mp4"
+    poster="/images/hero-video-poster.webp"
+    muted
+    loop
+    playsinline
+    preload="none"
+    aria-hidden="true"
+  ></video>
+  <div class="hero-video-controls" hidden>
+    <button
+      class="hero-video-toggle"
+      type="button"
+      data-pause-label={pauseLabel}
+      data-play-label={playLabel}
+      data-paused="true"
+      aria-label={playLabel}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="hero-video-pause-icon" d="M8 5v14M16 5v14" />
+        <path class="hero-video-play-icon" d="M8 5.5v13l10-6.5z" />
+      </svg>
+    </button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hero-video]').forEach((container) => {
+    const video = container.querySelector<HTMLVideoElement>('video');
+    const controls = container.querySelector<HTMLElement>('.hero-video-controls');
+    const toggle = container.querySelector<HTMLButtonElement>('.hero-video-toggle');
+    const pauseLabel = toggle?.dataset.pauseLabel;
+    const playLabel = toggle?.dataset.playLabel;
+    if (!video || !controls || !toggle || !pauseLabel || !playLabel) return;
+
+    const updateToggle = () => {
+      toggle.dataset.paused = String(video.paused);
+      toggle.setAttribute('aria-label', video.paused ? playLabel : pauseLabel);
+    };
+
+    const play = () => {
+      video.play().catch(updateToggle);
+    };
+
+    video.addEventListener('play', updateToggle);
+    video.addEventListener('pause', updateToggle);
+    video.addEventListener('error', () => {
+      video.hidden = true;
+      controls.hidden = true;
+    });
+    toggle.addEventListener('click', () => {
+      if (video.paused) play();
+      else video.pause();
+    });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    reducedMotion.addEventListener('change', (event) => {
+      if (event.matches) video.pause();
+    });
+    controls.hidden = false;
+    if (!reducedMotion.matches) play();
+  });
+</script>

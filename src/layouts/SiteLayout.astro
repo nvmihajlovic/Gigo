@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import MobileActionBar from '../components/MobileActionBar.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { absoluteSiteUrl, languageTags, openGraphLocales, siteLocales } from '../data/seo';
 import { siteRoutes, type Locale, type SitePage } from '../data/site';
 
@@ -9,9 +10,10 @@ interface Props {
   description: string;
   lang?: Locale;
   page: SitePage;
+  robots?: string;
 }
 
-const { title, description, lang = 'sr', page } = Astro.props;
+const { title, description, lang = 'sr', page, robots = 'index, follow, max-image-preview:large' } = Astro.props;
 const site = Astro.site;
 
 if (!site) {
@@ -25,7 +27,7 @@ const siteName = {
   en: 'Restaurant Gigo',
   ru: 'Ресторан Gigo',
 }[lang];
-const socialImageUrl = new URL('/images/galerija%203.jpg', site).href;
+const socialImageUrl = new URL('/images/galerija%203.webp', site).href;
 const socialImageAlt = {
   sr: 'Domaća jela na trpezi restorana Gigo',
   en: 'Homestyle dishes at a table at Restaurant Gigo',
@@ -42,9 +44,9 @@ const structuredData = {
       name: 'Restoran Gigo',
       url: siteUrl,
       image: [
-        new URL('/images/galerija%203.jpg', site).href,
-        new URL('/images/galerija%204.jpg', site).href,
-        new URL('/images/galerija%206.jpg', site).href,
+        new URL('/images/galerija%203.webp', site).href,
+        new URL('/images/galerija%204.webp', site).href,
+        new URL('/images/galerija%206.webp', site).href,
       ],
       telephone: '+381112612253',
       contactPoint: [
@@ -64,6 +66,11 @@ const structuredData = {
       email: 'info@restorangigo.rs',
       foundingDate: '1998',
       servesCuisine: ['Serbian', 'Balkan'],
+      priceRange: '$$',
+      areaServed: {
+        '@type': 'AdministrativeArea',
+        name: 'Zemun, Belgrade',
+      },
       acceptsReservations: true,
       address: {
         '@type': 'PostalAddress',
@@ -87,6 +94,12 @@ const structuredData = {
           closes: '23:00',
         },
       ],
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 44.8467531,
+        longitude: 20.3965861,
+      },
+      hasMap: 'https://www.openstreetmap.org/?mlat=44.8467531&mlon=20.3965861#map=16/44.8467531/20.3965861',
       menu: absoluteSiteUrl(siteRoutes[lang].menu, site),
     },
     {
@@ -118,7 +131,7 @@ const structuredData = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content={robots} />
     <meta name="theme-color" content="#f5f1e8" />
     <title>{title}</title>
     <link rel="canonical" href={canonicalUrl} />
@@ -147,16 +160,11 @@ const structuredData = {
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=optional"
-      rel="stylesheet"
-    />
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
   </head>
   <body>
     <slot />
+    <CookieConsent />
     <MobileActionBar locale={lang} />
     <button class="back-to-top" type="button" aria-label={lang === 'sr' ? 'Na vrh stranice' : lang === 'en' ? 'Back to top' : 'Наверх страницы'} hidden>
       <svg viewBox="0 0 16 16" aria-hidden="true">

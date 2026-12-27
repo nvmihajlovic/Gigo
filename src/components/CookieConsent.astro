@@ -1,0 +1,107 @@
+---
+---
+
+<aside
+  class="cookie-consent"
+  data-cookie-consent
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-consent-title"
+  aria-describedby="cookie-consent-description"
+  hidden
+>
+  <div class="cookie-consent-copy">
+    <strong id="cookie-consent-title" data-cookie-title>Kolačići i privatnost</strong>
+    <p id="cookie-consent-description" data-cookie-description>
+      Ne koristimo analitičke ni marketinške kolačiće. Vaš izbor čuvamo u pregledaču, a OpenStreetMap mapu učitavamo uz vašu saglasnost. Izbor možete promeniti u politici privatnosti.
+    </p>
+    <a data-cookie-policy href="/privatnost">Politika privatnosti</a>
+  </div>
+  <div class="cookie-consent-actions">
+    <button type="button" class="cookie-consent-button cookie-consent-button--necessary" data-cookie-necessary>Bez mape</button>
+    <button type="button" class="cookie-consent-button cookie-consent-button--accept" data-cookie-accept>Dozvoli mapu</button>
+  </div>
+</aside>
+
+<script>
+  const storageKey = 'gigo-cookie-consent';
+  const banner = document.querySelector<HTMLElement>('[data-cookie-consent]');
+  const acceptButton = banner?.querySelector<HTMLButtonElement>('[data-cookie-accept]');
+  const necessaryButton = banner?.querySelector<HTMLButtonElement>('[data-cookie-necessary]');
+  const policyLink = banner?.querySelector<HTMLAnchorElement>('[data-cookie-policy]');
+
+  const copy = document.documentElement.lang === 'en'
+    ? {
+        title: 'Cookies and privacy',
+        description: 'We do not use analytics or marketing cookies. We save your choice in your browser and load the OpenStreetMap map with your consent. You can change your choice in our privacy policy.',
+        necessary: 'Without map',
+        accept: 'Allow map',
+        policy: '/en/privacy',
+        policyLabel: 'Privacy policy',
+      }
+    : document.documentElement.lang === 'ru'
+      ? {
+          title: 'Cookie и конфиденциальность',
+          description: 'Мы не используем аналитические или маркетинговые cookie. Ваш выбор сохраняется в браузере, а карта OpenStreetMap загружается с вашего согласия. Изменить выбор можно в политике конфиденциальности.',
+          necessary: 'Без карты',
+          accept: 'Разрешить карту',
+          policy: '/ru/privacy',
+          policyLabel: 'Политика конфиденциальности',
+        }
+      : {
+          title: 'Kolačići i privatnost',
+          description: 'Ne koristimo analitičke ni marketinške kolačiće. Vaš izbor čuvamo u pregledaču, a OpenStreetMap mapu učitavamo uz vašu saglasnost. Izbor možete promeniti u politici privatnosti.',
+          necessary: 'Bez mape',
+          accept: 'Dozvoli mapu',
+          policy: '/privatnost',
+          policyLabel: 'Politika privatnosti',
+        };
+
+  const title = banner?.querySelector<HTMLElement>('[data-cookie-title]');
+  const description = banner?.querySelector<HTMLElement>('[data-cookie-description]');
+  if (title) title.textContent = copy.title;
+  if (description) description.textContent = copy.description;
+  if (necessaryButton) necessaryButton.textContent = copy.necessary;
+  if (acceptButton) acceptButton.textContent = copy.accept;
+  if (policyLink) {
+    policyLink.href = copy.policy;
+    policyLink.textContent = copy.policyLabel;
+  }
+
+  const applyConsent = (consent: 'accepted' | 'necessary') => {
+    document.documentElement.dataset.cookieConsent = consent;
+    window.dispatchEvent(new CustomEvent('gigo-cookie-consent', { detail: consent }));
+  };
+
+  let storedConsent: string | null = null;
+  try {
+    storedConsent = window.localStorage.getItem(storageKey);
+  } catch {
+    storedConsent = null;
+  }
+
+  if (storedConsent === 'accepted' || storedConsent === 'necessary') {
+    applyConsent(storedConsent);
+  } else if (banner) {
+    banner.hidden = false;
+  }
+
+  const saveConsent = (consent: 'accepted' | 'necessary') => {
+    try {
+      window.localStorage.setItem(storageKey, consent);
+    } catch {
+      // The preference still applies for the current page when storage is unavailable.
+    }
+    applyConsent(consent);
+    if (banner) banner.hidden = true;
+  };
+
+  acceptButton?.addEventListener('click', () => saveConsent('accepted'));
+  necessaryButton?.addEventListener('click', () => saveConsent('necessary'));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-open-cookie-settings]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (banner) banner.hidden = false;
+    });
+  });
+</script>

@@ -6,7 +6,12 @@ yarn.lock
 dist/
 .astro/
 build/
-public/
+/public/*
+!/public/images/
+/public/images/*
+!/public/images/gallery/
+!/public/videos/
+!/public/llms.txt
 .netlify/
 *.min.css
 *.min.js

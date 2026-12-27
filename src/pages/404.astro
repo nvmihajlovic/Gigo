@@ -1,0 +1,15 @@
+---
+import PageFrame from '../layouts/PageFrame.astro';
+
+const title = 'Stranica nije pronađena | Restoran Gigo';
+const description = 'Tražena stranica nije dostupna. Vratite se na početnu stranicu restorana Gigo.';
+---
+
+<PageFrame locale="sr" page="home" title={title} description={description} robots="noindex, follow">
+  <section class="section-wrap not-found">
+    <p class="eyebrow"><span></span>404</p>
+    <h1>Stranica nije pronađena</h1>
+    <p>Link koji ste pratili možda je promenjen ili stranica više nije dostupna.</p>
+    <a class="button button-dark" href="/">Nazad na početnu</a>
+  </section>
+</PageFrame>

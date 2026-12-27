@@ -25,7 +25,9 @@ Astro's generated `public/` directory.
 - `src/data/` contains the localized copy, menu, wine, and gallery data.
 - `images/` contains shared restaurant images.
 - `public/images/gallery/` contains gallery photos and optimized previews.
-- `public/` contains the site icons and is otherwise generated/ignored.
+- `public/` contains the site icons, gallery photos, hero video and `llms.txt`.
+  Other shared images and menu documents are copied there from `images/` and
+  `jelovnik/` by `scripts/sync-legacy.mjs`.
 
 ## Netlify
 

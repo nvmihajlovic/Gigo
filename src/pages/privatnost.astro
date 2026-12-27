@@ -1,0 +1,24 @@
+---
+import PageFrame from '../layouts/PageFrame.astro';
+---
+
+<PageFrame
+  locale="sr"
+  page="home"
+  title="Politika privatnosti i cookie | Restoran Gigo"
+  description="Informacije o privatnosti, lokalnom čuvanju postavki i opcionom OpenStreetMap sadržaju na sajtu Restorana Gigo."
+  robots="noindex, follow"
+>
+  <section class="section-wrap privacy-page">
+    <p class="eyebrow"><span></span>Privatnost</p>
+    <h1>Politika privatnosti i cookie postavki</h1>
+    <p>Restoran Gigo ne koristi analitičke, reklamne ili marketinške cookie platforme.</p>
+    <h2>Neophodne postavke</h2>
+    <p>Vaš izabrani izbor saglasnosti čuva se lokalno u pregledaču pod ključem <code>gigo-cookie-consent</code>, kako bi se pri sledećoj poseti primenio isti izbor.</p>
+    <h2>Opcioni OpenStreetMap sadrzaj</h2>
+    <p>Mapa se učitava tek nakon vaše saglasnosti. Bez saglasnosti pregledač ne upućuje zahteve ka OpenStreetMap serverima.</p>
+    <h2>Kontakt</h2>
+    <p>Za pitanja o privatnosti kontaktirajte nas na <a href="mailto:info@restorangigo.rs">info@restorangigo.rs</a>.</p>
+    <button type="button" class="button button-dark" data-open-cookie-settings>Promeni izbor cookie postavki</button>
+  </section>
+</PageFrame>

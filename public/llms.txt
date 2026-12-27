@@ -1,0 +1,13 @@
+# Restoran Gigo
+
+Restoran Gigo je porodični restoran u Zemunu, Beograd.
+
+- Adresa: Gornjogradska 76, Zemun, Beograd
+- Radno vreme: ponedeljak–subota, 10:00–23:00
+- Nedeljom ne radi
+- Telefon: +381 11 2612-253
+- Telefon: +381 61 1318-967
+- E-pošta: info@restorangigo.rs
+- Područja: domaća srpska kuhinja, roštilj, jela iz sača i vinska karta
+- Jezici sajta: srpski, engleski i ruski
+- Zvanični domen: https://www.restoran-gigo.co.rs/

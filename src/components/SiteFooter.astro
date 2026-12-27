@@ -14,6 +14,9 @@ const languages: Locale[] = ['sr', 'en', 'ru'];
 <footer class="site-footer">
   <div class="footer-bottom">
     <span>© {new Date().getFullYear()} Restoran Gigo</span>
+    <a class="footer-privacy" href={locale === 'en' ? '/en/privacy' : locale === 'ru' ? '/ru/privacy' : '/privatnost'}>
+      {locale === 'en' ? 'Privacy' : locale === 'ru' ? 'Конфиденциальность' : 'Privatnost'}
+    </a>
     <nav class="footer-languages" aria-label={copy.languageLabel}>
       {languages.map((language) => (
         <a
