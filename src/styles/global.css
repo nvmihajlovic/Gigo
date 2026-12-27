@@ -1626,6 +1626,21 @@ summary:focus-visible {
   text-underline-offset: 0.18em;
 }
 
+.footer-developer {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.footer-developer img {
+  display: block;
+  width: 84px;
+  height: auto;
+}
+
 .privacy-page {
   min-height: 58vh;
   max-width: 860px;
@@ -2029,11 +2044,11 @@ summary:focus-visible {
   }
 
   .brand {
-    width: 100px;
+    width: 120px;
   }
 
   .brand img {
-    height: 58px;
+    height: 68px;
   }
 
   .hero {
